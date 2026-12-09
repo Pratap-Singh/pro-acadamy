@@ -1,0 +1,25 @@
+.container{
+    padding: 20px;;
+    border: 1px solid black;
+}
+
+.hov{
+    margin: 10px 5px;
+    padding: 4px 5px;
+    background-color: greenyellow;
+    /* background-color: rgb(89, 135, 89); */
+}
+
+.field{
+    color: red;
+    font-size: 20px;
+}
+
+a{
+    padding: 20px;
+    border: 1px solid black;
+}
+
+.pad{
+    padding-bottom: 20px;
+}

@@ -1,0 +1,21 @@
+<div>
+    <form [formGroup]="flowerForm">
+        <div>
+            <input type="text" placeholder="name" formControlName="name" autocomplete="off"/> <br />
+            <small *ngIf="flowerForm.get('name').errors?.['required'] && flowerForm.get('name').touched">
+                Name is required
+            </small>
+        </div>
+        <div>
+            <input type="text" placeholder="city" formControlName="city" autocomplete="off"/> <br />
+            <small *ngIf="flowerForm.get('city').errors?.['required'] && flowerForm.get('city').touched">
+                City is required
+            </small>
+            <small *ngIf="flowerForm.get('city').errors?.['cityCheck']">
+               Invalid City
+            </small>
+        </div>
+      
+        <button (click)="Submit()">submit</button>
+    </form>
+</div>

@@ -1,0 +1,30 @@
+<div>
+    <form (ngSubmit)="onSubmit()" #myOwn="ngForm">
+        <div ngModelGroup="personalDetails" #myGroupData="ngModelGroup">
+            <div>
+                <input type="text" name="make" placeholder="make" [(ngModel)]="carMake" #myMake="ngModel" required  autocomplete="off"/>
+            </div>
+            <small *ngIf="myMake.invalid && myMake.touched">
+                Make is required
+            </small>
+            <div>
+                <input type="text" name="varient" placeholder="varient" [(ngModel)]="carVarient" #myVarient="ngModel" required autocomplete="off"/>
+            </div>
+            <small *ngIf="myVarient.invalid && myVarient.touched">
+                Varient is required
+            </small>
+            <small *ngIf="myGroupData.invalid && myGroupData.touched">
+                Some of the Fields are missing
+            </small>
+            <button (click)="setting()">Set Value</button>
+        </div>
+        <div>
+            <input type="number" name="year" placeholder="year" [(ngModel)]="carYear" #myYear="ngModel" required autocomplete="off"/>
+        </div>
+        <small *ngIf="myYear.invalid && myYear.touched">
+            Year is required
+        </small>
+        <input type="submit"  />
+        <!-- [disabled]="!myOwn.valid" -->
+    </form>
+</div>

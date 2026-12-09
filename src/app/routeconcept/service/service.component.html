@@ -1,0 +1,10 @@
+<p>service works!</p>
+
+<div>
+    <p>{{servId}}</p>
+    <h3 *ngIf="!editPart">{{table}}</h3>
+    <input *ngIf="editPart" type="text" [(ngModel)]="table">
+</div>
+
+<button (click)="myText()">Edit</button>
+<button (click)="update()">Update</button>

@@ -1,0 +1,62 @@
+<div class="myClass" [ngClass]="customShow">
+    <form [formGroup]="mobileForm" (ngSubmit)="onSubmit()">
+        <div formGroupName="mainData">
+            <div>
+                <input type="text" name="make" placeholder="make" formControlName="mobMake"  autocomplete="off"/>
+            </div>
+            <small *ngIf="mobileForm.get('mainData.mobMake').invalid && mobileForm.get('mainData.mobMake').touched">
+                Invalid make
+            </small>
+            <!-- <small *ngIf="mobileForm.get('mainData.mobMake').touched">
+                Make is required
+            </small> -->
+            <!-- <small *ngIf="mobileForm.invalid && mobileForm.touched">
+                Make is required
+            </small> -->
+            <div>
+                <input type="text" name="varient" placeholder="varient" formControlName="mobVarient" autocomplete="off"/>
+            </div>
+            <small *ngIf="mobileForm.get('mainData.mobVarient').errors?.['checking']">
+                Dont enter vig
+            </small>
+            <!-- <small *ngIf="myVarient.invalid && myVarient.touched">
+                Varient is required
+            </small> -->
+            <!-- <small *ngIf="myGroupData.invalid && myGroupData.touched">
+                Some of the Fields are missing
+            </small> -->
+            <div>
+                <input type="email" name="email" placeholder="Email" formControlName="mobEmail" autocomplete="off"/>
+            </div>
+            <small *ngIf="mobileForm.get('mainData.mobEmail').errors?.['required'] && mobileForm.get('mainData.mobEmail').touched">
+                Email is required
+            </small>
+            <small *ngIf="mobileForm.get('mainData.mobEmail').errors?.['email']">
+                Invalid Email
+            </small>
+            <!-- <small *ngIf="mobileForm.get('mainData.mobEmail').invalid && mobileForm.get('mainData.mobEmail').touched">
+                Email is required
+            </small> -->
+            <!-- <small *ngIf="mobileForm.get('mainData')['controls'].get('mobEmail').errors.email">
+               Invalid Email
+            </small> -->
+        </div>
+        <div>
+            <input type="number" name="year" placeholder="year" formControlName="mobYear" autocomplete="off"/>
+        </div>
+        <!-- <small *ngIf="myYear.invalid && myYear.touched">
+            Year is required
+        </small> -->
+        <div formArrayName="skilss">
+            <ng-container *ngFor="let skill of mobileForm.get('skilss')['controls']; let i = index"> <br/>
+                <input type="text" formControlName="{{i}}" />
+                <small *ngIf="mobileForm.get('skilss')['controls'][i].invalid && mobileForm.get('skilss')['controls'][i].touched">
+                    Skill is srequired
+                </small>
+            </ng-container>
+            <button (click)="addSkill()">Add Skill</button>
+        </div>
+        <input type="submit"  />
+        <!-- [disabled]="!myOwn.valid" -->
+    </form>
+</div>

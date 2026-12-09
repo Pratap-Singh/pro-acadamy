@@ -1,0 +1,15 @@
+small{
+    color: red;
+}
+
+input.ng-invalid.ng-touched{
+    border: 1px solid red;
+}
+
+.myClass.INVALID{
+    border: 1px solid red;
+}
+
+.myClass.VALID{
+    border: 1px solid green;
+}

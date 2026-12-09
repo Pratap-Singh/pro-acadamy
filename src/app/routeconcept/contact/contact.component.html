@@ -1,0 +1,14 @@
+<p>contact works!</p>
+
+<u>
+    <li *ngFor="let emp of emps">
+        <!-- <a [routerLink]="'service'">{{emp}}</a> {{emp}} -->
+        <button (click)="goToService(emp.id)">{{emp.name}}</button>
+    </li>
+</u>
+
+
+
+<router-outlet></router-outlet>
+
+<!-- <a routerLink="/home">Back to home</a> -->
